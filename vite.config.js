@@ -8,6 +8,7 @@ import { resolve } from "node:path";
 //   /demo.html     the demo script with copy buttons
 //   /summary.html  the walkthrough and the docs
 export default defineConfig({
+  base: "./", // relative asset paths, so the built folder works from any location or sub-path
   plugins: [react()],
   build: {
     rollupOptions: {

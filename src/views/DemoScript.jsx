@@ -27,8 +27,8 @@ export default function DemoScript() {
       <header className="mg-top">
         <div className="mg-brand"><h1>Tessera</h1><p>Demo script: from the new app to the finished product</p></div>
         <nav className="mg-foot" style={{ margin: 0 }}>
-          <a href="/fresh.html" target="_blank" rel="noreferrer">Open the new app</a>
-          <a href="/" target="_blank" rel="noreferrer">Open the finished app</a>
+          <a href="fresh.html" target="_blank" rel="noreferrer">Open the new app</a>
+          <a href="index.html" target="_blank" rel="noreferrer">Open the finished app</a>
         </nav>
       </header>
       <div className="mg-summary">

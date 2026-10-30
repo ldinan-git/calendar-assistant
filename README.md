@@ -6,6 +6,17 @@ Connect your calendars, add your teammates and their calendars, tell it how each
 
 A real model is connected: **Ollama** (local, no key) by default, the Claude API optionally, or no model at all (Mock).
 
+## Just want to open it?
+
+Download `tessera.zip` (built with `npm run package`), unzip it, and:
+
+- **Windows:** double-click `start.bat`
+- **Mac / Linux:** run `sh start.sh` in that folder
+
+It opens at http://localhost:5173/. You need Node.js or Python 3 installed, nothing else and no internet. If Ollama is running it uses a local model; if not, it silently uses its built-in rules and everything still works.
+
+From a clone of this repo instead: `npm install`, then `npm start` (builds and serves the finished app).
+
 ## Run
 
 ```bash
@@ -77,6 +88,7 @@ npm run check:flow   # 109 assertions: data, time zones, knowledge base, validat
 npm run build
 npm run gen:data     # regenerate the sample Outlook data
 npm run gen:demo     # regenerate documentation/10-demo-script.md from the script data
+npm run package     # build release/tessera.zip: a folder anyone can unzip and run
 ```
 
 ## Docs

@@ -34,9 +34,9 @@ export default function App({ mode }) {
       <Workspace mode={mode} quick={DEV ? ALL_PROMPTS : []} />
       {DEV && (
         <footer className="mg-foot">
-          <a href={fresh ? "/?dev=1" : "/fresh.html?dev=1"}>Open the {fresh ? "finished" : "new"} app</a>
-          <a href="/demo.html">Demo script</a>
-          <a href="/summary.html">Walkthrough and docs</a>
+          <a href={fresh ? "index.html?dev=1" : "fresh.html?dev=1"}>Open the {fresh ? "finished" : "new"} app</a>
+          <a href="demo.html">Demo script</a>
+          <a href="summary.html">Walkthrough and docs</a>
         </footer>
       )}
     </div>

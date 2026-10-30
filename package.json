@@ -8,6 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "gen:data": "node scripts/gen-graph-data.mjs",
+    "start": "vite build && node scripts/serve.mjs dist",
+    "package": "node scripts/package.mjs",
     "gen:demo": "node scripts/gen-demo-doc.mjs",
     "check:flow": "node scripts/check-mock-flow.mjs"
   },
