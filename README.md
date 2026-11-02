@@ -10,12 +10,17 @@ A real model is connected: **Ollama** (local, no key) by default, the Claude API
 
 Download `tessera.zip` (built with `npm run package`), unzip it, and:
 
-- **Windows:** double-click `start.bat`
-- **Mac / Linux:** run `sh start.sh` in that folder
+| | Completed app | Blank app (for showing setup) |
+|---|---|---|
+| **Windows** | double-click `start-finished.bat` | double-click `start-new.bat` |
+| **PowerShell** | `Start-Finished.ps1` | `Start-New.ps1` (use `powershell -ExecutionPolicy Bypass -File .\Start-New.ps1` if scripts are blocked) |
+| **Mac / Linux** | `sh start.sh` | `sh start.sh new` |
 
-It opens at http://localhost:5173/. You need Node.js or Python 3 installed, nothing else and no internet. If Ollama is running it uses a local model; if not, it silently uses its built-in rules and everything still works.
+It opens at http://localhost:5173/. You need Node.js or Python 3, nothing else: no `npm install`, no pip, no internet.
 
-From a clone of this repo instead: `npm install`, then `npm start` (builds and serves the finished app).
+**A live model is optional.** The launcher looks for [Ollama](https://ollama.com): if it's running it's used; if it's installed but stopped the launcher starts it; if it has no model it asks before downloading one (llama3.2, about 2 GB); if it isn't installed Tessera uses its built-in rules and everything still works. (Python-only machines can't start Ollama from the launcher, but an already-running one is still used.)
+
+From a clone of this repo instead: `npm install`, then `npm start` (completed app) or `npm run start:new` (blank app).
 
 ## Run
 

@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "gen:data": "node scripts/gen-graph-data.mjs",
     "start": "vite build && node scripts/serve.mjs dist",
+    "start:new": "vite build && node scripts/serve.mjs dist 5173 fresh.html",
     "package": "node scripts/package.mjs",
     "gen:demo": "node scripts/gen-demo-doc.mjs",
     "check:flow": "node scripts/check-mock-flow.mjs"

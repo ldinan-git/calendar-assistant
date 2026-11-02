@@ -1,5 +1,5 @@
 // Builds a self-contained folder (and a zip, if the system can make one) that anyone can run without
-// installing anything but Node.js (or Python as a fallback).
+// installing anything but Node.js (or Python as a fallback). Ollama is optional and used if present.
 //   npm run package
 // Output: release/tessera/  and  release/tessera.zip
 import { execSync } from "node:child_process";
@@ -20,26 +20,35 @@ copyFileSync("README.md", join(out, "PROJECT-README.md"));
 const readme = `TESSERA: calendar agent (class project)
 ========================================
 
-TO RUN IT (pick one):
+TO RUN IT
 
-  Windows:      double-click  start.bat
-  Mac / Linux:  open a terminal in this folder and run   sh start.sh
+  Windows:      double-click   start-finished.bat   (the completed app)
+                or             start-new.bat        (the blank app, for showing setup)
+  Mac / Linux:  open a terminal in this folder and run
+                  sh start.sh          (completed app)
+                  sh start.sh new      (blank app)
+  PowerShell:   powershell -ExecutionPolicy Bypass -File .\\Start-Finished.ps1
+                powershell -ExecutionPolicy Bypass -File .\\Start-New.ps1
 
-It opens in your browser at http://localhost:5173/
-Press Ctrl+C in the terminal window to stop it.
+It opens in your browser at http://localhost:5173/. Press Ctrl+C in the terminal window to stop.
 
-You need Node.js (https://nodejs.org) OR Python 3 installed. Nothing else, and no internet.
+You need Node.js (https://nodejs.org) OR Python 3. Nothing else, no pip or npm installs, and no internet.
 
 THE PAGES
-  http://localhost:5173/             the finished product
+  http://localhost:5173/             the completed app
   http://localhost:5173/fresh.html   the same app, starting blank
   http://localhost:5173/demo.html    the step-by-step demo script (copy buttons)
   http://localhost:5173/summary.html the walkthrough and all documentation
 
-A MODEL IS OPTIONAL
-  If Ollama (https://ollama.com) is running locally with a model such as llama3.2, Tessera uses it.
-  If not, it silently uses its built-in rules and everything still works. Add ?dev=1 to a page address
-  (for example http://localhost:5173/fresh.html?dev=1) to see which one is answering and to view the LLM trace.
+A LIVE MODEL IS OPTIONAL
+  With Node.js, the launcher looks for Ollama (https://ollama.com):
+    - running                -> Tessera uses it
+    - installed but stopped  -> the launcher starts it
+    - no model downloaded    -> it asks before downloading one (llama3.2, about 2 GB, once)
+    - not installed          -> Tessera uses its built-in rules. Everything still works.
+  (With the Python fallback, Tessera still uses Ollama if it is already running.)
+  Add ?dev=1 to a page address (for example http://localhost:5173/fresh.html?dev=1) to see which one is answering
+  and to view the LLM trace.
 
 WHAT TO READ
   documentation/11-steering-log.md        how the project was built with an AI, and where it was redirected
@@ -50,26 +59,53 @@ WHAT TO READ
 `;
 writeFileSync(join(out, "README.txt"), readme);
 
-writeFileSync(
-  join(out, "start.bat"),
+// ---- Windows double-click launchers (.bat): no PowerShell execution policy to fight ----
+const bat = (page, label) =>
   [
     "@echo off",
-    "cd /d \"%~dp0\"",
-    "where node >nul 2>nul && (node serve.mjs app 5173 & goto :eof)",
-    "where python >nul 2>nul && (start \"\" http://localhost:5173/ & python -m http.server 5173 --bind 127.0.0.1 --directory app & goto :eof)",
+    `title Tessera (${label})`,
+    'cd /d "%~dp0"',
+    `where node >nul 2>nul && (node serve.mjs app 5173 ${page} & goto :eof)`,
+    `where python >nul 2>nul && (start "" http://localhost:5173/${page} & python -m http.server 5173 --bind 127.0.0.1 --directory app & goto :eof)`,
     "echo Please install Node.js (https://nodejs.org) or Python 3, then run this again.",
     "pause",
     "",
-  ].join("\r\n")
-);
+  ].join("\r\n");
+writeFileSync(join(out, "start-finished.bat"), bat("", "completed app"));
+writeFileSync(join(out, "start-new.bat"), bat("fresh.html", "blank app"));
+
+// ---- PowerShell versions ----
+const ps = (page, label) =>
+  [
+    `# Tessera: ${label}`,
+    "# If Windows says scripts are disabled, run it like this instead:",
+    `#   powershell -ExecutionPolicy Bypass -File .\\${page ? "Start-New" : "Start-Finished"}.ps1`,
+    "Set-Location -LiteralPath $PSScriptRoot",
+    "if (Get-Command node -ErrorAction SilentlyContinue) {",
+    `    node serve.mjs app 5173 ${page}`.trimEnd(),
+    "} elseif (Get-Command python -ErrorAction SilentlyContinue) {",
+    `    Start-Process "http://localhost:5173/${page}"`,
+    "    python -m http.server 5173 --bind 127.0.0.1 --directory app",
+    "} else {",
+    '    Write-Host "Please install Node.js (https://nodejs.org) or Python 3, then run this again."',
+    "}",
+    "",
+  ].join("\r\n");
+writeFileSync(join(out, "Start-Finished.ps1"), ps("", "completed app"));
+writeFileSync(join(out, "Start-New.ps1"), ps("fresh.html", "blank app"));
+
+// ---- Mac / Linux ----
 writeFileSync(
   join(out, "start.sh"),
   [
     "#!/bin/sh",
-    "cd \"$(dirname \"$0\")\"",
-    "if command -v node >/dev/null 2>&1; then exec node serve.mjs app 5173; fi",
+    "# sh start.sh        completed app",
+    "# sh start.sh new    blank app",
+    'cd "$(dirname "$0")"',
+    'PAGE=""; [ "$1" = "new" ] && PAGE="fresh.html"',
+    'if command -v node >/dev/null 2>&1; then exec node serve.mjs app 5173 $PAGE; fi',
     "if command -v python3 >/dev/null 2>&1; then",
-    "  (sleep 1; (open http://localhost:5173/ || xdg-open http://localhost:5173/) >/dev/null 2>&1) &",
+    '  (sleep 1; (open "http://localhost:5173/$PAGE" || xdg-open "http://localhost:5173/$PAGE") >/dev/null 2>&1) &',
     "  exec python3 -m http.server 5173 --bind 127.0.0.1 --directory app",
     "fi",
     "echo 'Please install Node.js (https://nodejs.org) or Python 3, then run this again.'",

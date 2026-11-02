@@ -53,7 +53,9 @@ export function setModel(m) {
 }
 
 /** Ask Ollama which models it has. Picks one if none is chosen yet. Safe to call repeatedly. */
+let lastProbe = 0;
 export async function probeOllama() {
+  lastProbe = Date.now();
   try {
     const res = await fetch(`${OLLAMA_URL}/api/tags`, { signal: AbortSignal.timeout(2500) });
     const data = await res.json();
@@ -156,7 +158,9 @@ async function pump() {
 const ollamaChat = (task, user) => enqueue(task === "analyze" ? 1 : 0, () => ollamaRequest(task, user));
 
 async function ollamaRequest(task, user) {
-  if (!settings.model) await probeOllama();
+  // Ollama may have been started after the page loaded (the launcher starts it in the background), so
+  // look again when it was last seen down, but not more than once every few seconds.
+  if ((!settings.model || !settings.ollama.up) && Date.now() - lastProbe > 4000) await probeOllama();
   if (!settings.ollama.up) throw new Error(`Ollama is not reachable at ${OLLAMA_URL}`);
   const res = await fetch(`${OLLAMA_URL}/api/chat`, {
     method: "POST",
