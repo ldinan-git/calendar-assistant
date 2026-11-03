@@ -7,7 +7,12 @@ import { cpSync, mkdirSync, rmSync, writeFileSync, existsSync, copyFileSync } fr
 import { join } from "node:path";
 
 const out = join("release", "tessera");
-rmSync("release", { recursive: true, force: true });
+try {
+  rmSync("release", { recursive: true, force: true });
+} catch (e) {
+  console.error("\nCould not clear the release folder (" + e.code + "). It is usually in use: close any open Tessera window (a start-*.bat / serve.mjs run from release/tessera), then run this again.");
+  process.exit(1);
+}
 mkdirSync(join(out, "app"), { recursive: true });
 
 console.log("Building...");
@@ -51,6 +56,7 @@ A LIVE MODEL IS OPTIONAL
   and to view the LLM trace.
 
 WHAT TO READ
+  documentation/13-planning-chat.md       the earlier planning chat, with my annotations (the chat PDF is in documentation/evidence)
   documentation/11-steering-log.md        how the project was built with an AI, and where it was redirected
   documentation/12-prompt-iterations.md   the prompts, before and after, with real outputs
   documentation/10-demo-script.md         the demo

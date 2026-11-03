@@ -1,6 +1,6 @@
 # Conversation log (dump)
 
-Date of this session: 2026-10-29. Tool: Claude (chat interface), then this repo.
+Tool: Claude (chat interface), then this repo. **When:** the AI wrote "2026-10-29" here at the time, but that was its assumption. According to the project owner the planning part of this chat was done the week before the build; its last steps (creating the repo, the first commit `bb21b93` at 2026-10-29 09:06 CDT) were on 2026-10-29. See `13-planning-chat.md` for what the evidence does and does not show. The chat itself is kept in `evidence/Chat1_General_Claude_Chat_Annotated.pdf` with my own annotations; this log is the AI's turn-by-turn record of it.
 User messages are **verbatim** (typos left in). AI answers are summarized, with the claims that mattered kept. The point of this file is to show how the design moved from a vague idea to the current architecture, and who pushed it where.
 
 ---

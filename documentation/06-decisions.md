@@ -2,6 +2,26 @@
 
 Short records. Format: what we chose, what we rejected, why. Newest at the bottom.
 
+## Change list: what changed, in order
+
+One row per commit. The decisions (D-numbers) are the reasoning; this is the chronology. My messages that prompted each step are in `11-steering-log.md`.
+
+| # | Commit | Date | What changed | Prompted by | Decisions |
+|---|---|---|---|---|---|
+| 0 | (planning chat, no commit) | the week before, per my account | Worked out the idea in a separate claude.ai chat: free/busy and Graph, "code owns facts, the LLM owns judgment", the teach-it-facts memory (**my pushback: AI-enabled, not rules-based**), priority vs flexibility, flight buffer rules, scope as a class project, and the decision to build a repo. Annotated PDF kept as evidence | My own questions in that chat | D2 to D5, D8 to D11 (made there) |
+| 1 | `bb21b93` | 2026-10-29 | Starting point: "margin", a mock-only assistant with canned model responses, three teammates (free/busy only), one calendar | Earlier chat (`01-conversation-log.md` turns 1 to 14) | D1 to D14 |
+| 2 | `2369938` | 2026-10-29 | New cast (Jake, Alyssa, Brad, Sarah, Priya); Outlook/Graph-style sample calendars (3 for me, 1 each for them); time zones and working hours; flight soft holds and per-person buffers; single chat box that routes, schedules, books (calendar, Zoom/Teams link, Busy mirrors); sync gap list; team diagram | My four-feature brief and four answered questions | D15 to D20 |
+| 3 | `72da3bc` | 2026-10-29 | Ollama connected (with validation, retry, per-call fallback, priority queue); two apps instead of one with tabs; teammate roster added separately from calendars; one knowledge base inside the assistant; taught working hours override calendar settings; calendar checkboxes and a Teammates tab with compare view; Monday 5 PM ORD to LGA flight with a 60/60 hold; five-part copy-and-paste demo script | "Separate apps for new and filled out", "I really want an LLM connected", "one that I can prompt", checkboxes and a compare tab, the flight example, the walkthrough; then my mid-turn corrections (add teammates myself, no tabs, five parts, Priya's messy hours) | D21 to D27 |
+| 4 | `6ff57c0` | 2026-10-29 | Developer controls hidden unless `?dev=1`; Thursday 8 to 10 PM return flight and a grid that runs to 11 PM; six seeded double-bookings across calendars; the agent: "Fix my conflicts" (propose and apply), "Brief me on my week", proactive buttons; renamed to Pascal | "Remove ollama connected", "add a return flight", "a fully holistic platform... interactive AI agent" | D28 to D30 |
+| 5 | `6622c72` | 2026-10-29 | Renamed to Tessera ("Pascal" was taken) | "There is already a Pascal AI", then my Tetris idea | D31 |
+| 6 | `d3527dc` | 2026-10-29 | Process documentation: the steering log (what I asked, where I redirected Claude, where Claude was wrong) and the prompt iterations (before and after text from git, with the real outputs that broke them) | "Showing the intermediate steps and what I had to guide you towards" | D35 |
+| 7 | `5994134` | 2026-10-30 | Packaging: relative build paths, a zero-dependency static server, `npm run package` that builds a zip, `npm start` | "Package it up where someone can simply open a folder or run a command" | D32 |
+| 8 | `03870ef` | 2026-11-02 | Separate launchers for the new and completed app (.bat, .ps1, .sh); the launcher uses Ollama if it is there (starts it, asks before downloading a model, otherwise built-in rules); the app re-checks Ollama if it was down at page load | "Two PowerShell scripts, one for the blank and one for the completed application... use ollama if installed" | D33, D34 |
+
+**Not committed or not done yet:** the 2 to 3 page capstone workflow document, a measured before/after timing, repeated-run pass rates for the prompts, and a test of the Claude API provider. A screenshot showing the planning chat's own date (the PDF only shows its print date). A readable transcript of the Claude Code chat exists outside the repo (it contains personal file paths).
+
+---
+
 ## D1. Teammates are free/busy only (superseded by D15)
 - **Chose:** other people's calendars have no titles, just busy blocks.
 - **Rejected:** full event detail for everyone.
@@ -156,3 +176,33 @@ Fourth build: an agent, not just an assistant.
 - **Chose:** `brief` gathers counted facts (conflicts, flights, holds, important meetings, who's out) in code and a model only writes the paragraph. After your calendars connect, the assistant offers "Brief me on my week" and "Fix my conflicts" as buttons.
 - **Why:** an agent should say what needs attention without being asked the right question.
 - **Seed data:** the sample calendars now contain six realistic double-bookings across work, personal and club calendars, plus a meeting inside a flight hold, so there is something to find.
+
+---
+
+Fifth build: naming, packaging, launchers, and documenting the process.
+
+## D31. The name: margin, then Pascal, then Tessera
+- **Chose:** Tessera, a mosaic tile: a week assembled from pieces.
+- **Rejected:** "Pascal" (I proposed it as "Passive Calendar", but there is already a Pascal AI, and "passive" contradicts an agent), "Tetris" (a defended trademark; the piecing-together idea survives in the name), "Loom" (an existing product, only ever a placeholder).
+- **Caveat:** nobody has checked Tessera's availability (trademark, domain, app stores). Do that before using it beyond this class.
+
+## D32. The built app is a folder anyone can serve; the only requirement is Node or Python
+- **Chose:** relative asset paths (`base: "./"`), a zero-dependency static server written with Node's built-ins (`scripts/serve.mjs`), and `npm run package`, which builds `release/tessera.zip` with the app, the docs and launchers. A Python `http.server` fallback covers machines without Node.
+- **Rejected:** shipping `node_modules`, a single self-contained HTML file per page, an Electron wrapper.
+- **Why:** library dependencies only matter for building. The built `app/` has React and the rest bundled in, so a reviewer needs no npm and no pip. The zip is gitignored because it is a build artifact; anyone with the repo can rebuild it.
+
+## D33. Two launchers for two starting states, and `.bat` for double-click
+- **Chose:** `start-new` and `start-finished` for Windows (.bat and .ps1) plus `start.sh [new]`, all calling the same server with a start page.
+- **Why .bat:** double-clicking a `.ps1` usually does nothing, and running one is often blocked by PowerShell's execution policy. The .bat files avoid that. The .ps1 versions document the `-ExecutionPolicy Bypass` command for anyone who prefers them.
+- **Not tested:** the Mac and Linux script and the Python-only path (I'm on Windows).
+
+## D34. A live model is optional, and the launcher helps without forcing it
+- **Chose:** the launcher uses Ollama if it is running, starts it if installed, asks before downloading a model (about 2 GB), and otherwise carries on with the built-in rules. The app itself looks again if Ollama was down when the page loaded.
+- **Rejected:** requiring Ollama, bundling a model in the zip, putting an API key in the build.
+- **Why:** a reviewer should be able to open the app with nothing installed. The honest consequence: without Ollama, free-form text is handled by rules, not a model, so the real-model evidence has to come from my own runs (the prompt notes, the trace, a recording).
+- **Not tested:** the start-Ollama and model-download branches, because they would stop my running Ollama or pull 2 GB.
+
+## D35. The process is documented as a deliverable, not a by-product
+- **Chose:** `11-steering-log.md` (where I redirected the AI, where it was wrong, who caught it, my messages verbatim), `12-prompt-iterations.md` (prompt text from git history with the outputs that broke it), and this change list.
+- **Kept out of the repo:** the raw chat transcript, because it contains local file paths and an email address. It is available as a separate file.
+- **Why:** the capstone is about how the AI was used and where it fell short. The failures are the evidence.

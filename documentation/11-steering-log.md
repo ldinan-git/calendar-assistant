@@ -93,7 +93,7 @@ I proposed "Pascal", thinking of it as "Passive Calendar". Claude used it and wr
 - **The checks:** `npm run check:flow` runs 109 assertions, including each guardrail above.
 - **Prompt text before and after:** `12-prompt-iterations.md`.
 - **Why each choice was made:** `06-decisions.md` (D1 to D30), in order.
-- **The earlier chat:** `01-conversation-log.md`, turns 1 to 14 (it was reconstructed from a previous conversation after the fact, as noted there).
+- **The earlier chat:** the planning conversation is in `13-planning-chat.md` (with my annotations) and the PDF in `evidence/`; `01-conversation-log.md` is the AI's turn-by-turn record of it, turns 1 to 14.
 
 ## What I did not verify
 
