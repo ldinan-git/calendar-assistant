@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "mcp_servers": {
+    "calendar-agent": {
+      "transport": "streamable_http",
+      "url": "https://your-host.example/mcp",
+      "headers": { "Authorization": "Bearer ${CALENDAR_AGENT_KEY}" }
+    }
+  }
+}

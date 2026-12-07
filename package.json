@@ -1,0 +1,32 @@
+{
+  "name": "calendar-agent",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check-scheduler.mjs",
+    "check:flow": "node scripts/check-mock-flow.mjs",
+    "connector": "node connector/server.js",
+    "check:connector": "node connector/check-connector.mjs",
+    "simulate:muse": "node connector/simulate-muse.mjs",
+    "capture:handshake": "node connector/capture-handshake.mjs",
+    "check:all": "npm run check:flow && npm run check:connector && npm run check:demo && npm run build",
+    "demo": "node demo/run.mjs",
+    "check:demo": "node demo/check-demo.mjs --ui"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "marked": "^12.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.0"
+  }
+}

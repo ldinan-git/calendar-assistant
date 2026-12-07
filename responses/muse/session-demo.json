@@ -1,0 +1,1673 @@
+{
+  "generated_by": "connector/simulate-muse.mjs",
+  "note": "scripted stand-in, not a real Muse session",
+  "log": [
+    {
+      "section": "Scenario 1: teach the assistant, then schedule 45 minutes with Jake"
+    },
+    {
+      "who": "note",
+      "text": "Muse connects, lists 11 tools, and reads their descriptions to decide when to use them: get_week, get_event_details, get_teammate_availability, get_taught_facts, teach_fact, rate_events, find_meeting_slots, check_proposed_time, propose_meeting, get_proposal_status, open_dashboard."
+    },
+    {
+      "who": "user",
+      "text": "Jake is a partner, anything with him is high priority"
+    },
+    {
+      "who": "muse",
+      "text": "Got it: Jake is a partner, so anything with him is high priority. (Muse structures the sentence itself; the connector only validates and stores it.)"
+    },
+    {
+      "tool": "teach_fact",
+      "args": {
+        "fact": {
+          "type": "person",
+          "summary": "Jake is a partner, his meetings are high priority",
+          "name": "Jake",
+          "attributes": {
+            "role": "partner"
+          },
+          "priority": "high",
+          "flexibility": "low",
+          "source_text": "Jake is a partner, anything with him is high priority"
+        }
+      },
+      "result": {
+        "saved": {
+          "type": "person",
+          "summary": "Jake is a partner, his meetings are high priority",
+          "source_text": "Jake is a partner, anything with him is high priority",
+          "name": "Jake",
+          "attributes": {
+            "role": "partner"
+          },
+          "priority": "high",
+          "flexibility": "low",
+          "id": "7uognq",
+          "created_at": "2026-12-03"
+        },
+        "replaced": [],
+        "unknown_replace_ids": [],
+        "next_step": "Call rate_events to re-rate the week using this fact."
+      },
+      "is_error": false
+    },
+    {
+      "who": "user",
+      "text": "Josh is a team member who is my friend, anything with him can be rescheduled"
+    },
+    {
+      "who": "muse",
+      "text": "Got it: Josh is a friend and teammate, and his meetings are fine to reschedule. (Muse structures the sentence itself; the connector only validates and stores it.)"
+    },
+    {
+      "tool": "teach_fact",
+      "args": {
+        "fact": {
+          "type": "person",
+          "summary": "Josh is a flexible friend and team member, meetings can move",
+          "name": "Josh",
+          "attributes": {
+            "role": "team member",
+            "relationship": "friend"
+          },
+          "priority": "low",
+          "flexibility": "high",
+          "source_text": "Josh is a team member who is my friend, anything with him can be rescheduled"
+        }
+      },
+      "result": {
+        "saved": {
+          "type": "person",
+          "summary": "Josh is a flexible friend and team member, meetings can move",
+          "source_text": "Josh is a team member who is my friend, anything with him can be rescheduled",
+          "name": "Josh",
+          "attributes": {
+            "role": "team member",
+            "relationship": "friend"
+          },
+          "priority": "low",
+          "flexibility": "high",
+          "id": "eqnwiw",
+          "created_at": "2026-12-03"
+        },
+        "replaced": [],
+        "unknown_replace_ids": [],
+        "next_step": "Call rate_events to re-rate the week using this fact."
+      },
+      "is_error": false
+    },
+    {
+      "who": "user",
+      "text": "When you see a flight, add an hour buffer warning period"
+    },
+    {
+      "who": "muse",
+      "text": "Got it: I'll warn you about anything within an hour of a flight. (Muse structures the sentence itself; the connector only validates and stores it.)"
+    },
+    {
+      "tool": "teach_fact",
+      "args": {
+        "fact": {
+          "type": "buffer_rule",
+          "summary": "Flights get a 1-hour buffer warning on both sides",
+          "trigger": {
+            "event_type": "flight"
+          },
+          "buffer_before_min": 60,
+          "buffer_after_min": 60,
+          "severity": "warning",
+          "source_text": "When you see a flight, add an hour buffer warning period"
+        }
+      },
+      "result": {
+        "saved": {
+          "type": "buffer_rule",
+          "summary": "Flights get a 1-hour buffer warning on both sides",
+          "source_text": "When you see a flight, add an hour buffer warning period",
+          "trigger": {
+            "event_type": "flight"
+          },
+          "buffer_before_min": 60,
+          "buffer_after_min": 60,
+          "severity": "warning",
+          "id": "sq1wmb",
+          "created_at": "2026-12-03"
+        },
+        "replaced": [],
+        "unknown_replace_ids": [],
+        "next_step": "Call rate_events to re-rate the week using this fact."
+      },
+      "is_error": false
+    },
+    {
+      "who": "muse",
+      "text": "Let me re-rate your week with those rules."
+    },
+    {
+      "tool": "get_week",
+      "args": {},
+      "result": {
+        "week_of": "2026-11-02",
+        "note": "Times are 24-hour local time. Events from every connected calendar are merged. Teammates' calendars are not shown here; use get_teammate_availability. Use get_event_details for notes and context on one event.",
+        "calendars": [
+          {
+            "id": "work",
+            "name": "Work",
+            "provider": "google",
+            "account": "you@company.com",
+            "events": 14
+          }
+        ],
+        "events": [
+          {
+            "id": "e1",
+            "title": "Team standup",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Mon 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [
+                "Proposal working session"
+              ],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e2",
+            "title": "Proposal working session",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "09:30",
+            "end": "10:30",
+            "when": "Mon 9:30 AM to 10:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "medium",
+              "type": "internal_meeting",
+              "reason": "Working session on the proposal"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [
+                "Team standup"
+              ],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e3",
+            "title": "1:1 with Josh",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "14:00",
+            "end": "15:00",
+            "when": "Mon 2:00 PM to 3:00 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "medium",
+              "type": "one_on_one",
+              "reason": "Routine 1:1"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e4",
+            "title": "Team standup",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Tue 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e5",
+            "title": "Coffee catch-up with Josh",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "14:00",
+            "end": "15:00",
+            "when": "Tue 2:00 PM to 3:00 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh"
+            ],
+            "rating": {
+              "priority": "low",
+              "flexibility": "high",
+              "type": "social",
+              "reason": "Casual catch-up, easy to move"
+            },
+            "flags": {
+              "overlaps_with": [
+                "Partner review"
+              ],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e6",
+            "title": "Partner review",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "14:30",
+            "end": "15:30",
+            "when": "Tue 2:30 PM to 3:30 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Jake",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "high",
+              "flexibility": "low",
+              "type": "internal_meeting",
+              "reason": "Title suggests partner involvement"
+            },
+            "flags": {
+              "overlaps_with": [
+                "Coffee catch-up with Josh"
+              ],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e7",
+            "title": "Team standup",
+            "day": 2,
+            "day_name": "Wed",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Wed 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e8",
+            "title": "Client call: Northwind",
+            "day": 2,
+            "day_name": "Wed",
+            "start": "11:00",
+            "end": "12:00",
+            "when": "Wed 11:00 AM to 12:00 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "high",
+              "flexibility": "low",
+              "type": "client_meeting",
+              "reason": "External client call"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e9",
+            "title": "UA 482 to SFO",
+            "day": 2,
+            "day_name": "Wed",
+            "start": "15:00",
+            "end": "17:00",
+            "when": "Wed 3:00 PM to 5:00 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You"
+            ],
+            "rating": {
+              "priority": "high",
+              "flexibility": "low",
+              "type": "flight",
+              "reason": "Fixed flight, cannot move"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e10",
+            "title": "Team standup",
+            "day": 3,
+            "day_name": "Thu",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Thu 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e11",
+            "title": "Proposal draft block",
+            "day": 3,
+            "day_name": "Thu",
+            "start": "10:00",
+            "end": "11:00",
+            "when": "Thu 10:00 AM to 11:00 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "medium",
+              "type": "focus_block",
+              "reason": "Focus time for the proposal"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e12",
+            "title": "Design sync",
+            "day": 3,
+            "day_name": "Thu",
+            "start": "13:00",
+            "end": "14:00",
+            "when": "Thu 1:00 PM to 2:00 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Priya",
+              "Josh"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "medium",
+              "type": "internal_meeting",
+              "reason": "Cross-team design sync"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e13",
+            "title": "Team standup",
+            "day": 4,
+            "day_name": "Fri",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Fri 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e14",
+            "title": "Weekly check-in",
+            "day": 4,
+            "day_name": "Fri",
+            "start": "11:00",
+            "end": "11:30",
+            "when": "Fri 11:00 AM to 11:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Jake"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "medium",
+              "type": "one_on_one",
+              "reason": "Regular check-in"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          }
+        ],
+        "unrated_event_ids": [],
+        "issues": [
+          {
+            "kind": "b2b",
+            "text": "Team standup and Proposal working session are back-to-back on Mon"
+          },
+          {
+            "kind": "conflict",
+            "text": "Coffee catch-up with Josh overlaps Partner review on Tue"
+          }
+        ]
+      },
+      "is_error": false
+    },
+    {
+      "tool": "rate_events",
+      "args": {
+        "ratings": [
+          {
+            "event_id": "e1",
+            "priority": "medium",
+            "flexibility": "low",
+            "type": "standup",
+            "reason": "Recurring team standup"
+          },
+          {
+            "event_id": "e2",
+            "priority": "medium",
+            "flexibility": "medium",
+            "type": "internal_meeting",
+            "reason": "Working session on the proposal"
+          },
+          {
+            "event_id": "e3",
+            "priority": "low",
+            "flexibility": "high",
+            "type": "one_on_one",
+            "reason": "Josh is flexible, can reschedule"
+          },
+          {
+            "event_id": "e4",
+            "priority": "medium",
+            "flexibility": "low",
+            "type": "standup",
+            "reason": "Recurring team standup"
+          },
+          {
+            "event_id": "e5",
+            "priority": "low",
+            "flexibility": "high",
+            "type": "social",
+            "reason": "Josh is flexible, can reschedule"
+          },
+          {
+            "event_id": "e6",
+            "priority": "high",
+            "flexibility": "low",
+            "type": "internal_meeting",
+            "reason": "Jake is a partner"
+          },
+          {
+            "event_id": "e7",
+            "priority": "medium",
+            "flexibility": "low",
+            "type": "standup",
+            "reason": "Recurring team standup"
+          },
+          {
+            "event_id": "e8",
+            "priority": "high",
+            "flexibility": "low",
+            "type": "client_meeting",
+            "reason": "External client call"
+          },
+          {
+            "event_id": "e9",
+            "priority": "high",
+            "flexibility": "low",
+            "type": "flight",
+            "reason": "Fixed flight, cannot move"
+          },
+          {
+            "event_id": "e10",
+            "priority": "medium",
+            "flexibility": "low",
+            "type": "standup",
+            "reason": "Recurring team standup"
+          },
+          {
+            "event_id": "e11",
+            "priority": "medium",
+            "flexibility": "medium",
+            "type": "focus_block",
+            "reason": "Focus time for the proposal"
+          },
+          {
+            "event_id": "e12",
+            "priority": "medium",
+            "flexibility": "medium",
+            "type": "internal_meeting",
+            "reason": "Cross-team design sync"
+          },
+          {
+            "event_id": "e13",
+            "priority": "medium",
+            "flexibility": "low",
+            "type": "standup",
+            "reason": "Recurring team standup"
+          },
+          {
+            "event_id": "e14",
+            "priority": "high",
+            "flexibility": "low",
+            "type": "one_on_one",
+            "reason": "Jake is a partner"
+          }
+        ]
+      },
+      "result": {
+        "saved": 14,
+        "unknown_event_ids": [],
+        "unrated_event_ids": []
+      },
+      "is_error": false
+    },
+    {
+      "who": "user",
+      "text": "Set up 45 minutes with Jake this week"
+    },
+    {
+      "tool": "get_taught_facts",
+      "args": {},
+      "result": {
+        "count": 3,
+        "facts": [
+          {
+            "type": "person",
+            "summary": "Jake is a partner, his meetings are high priority",
+            "source_text": "Jake is a partner, anything with him is high priority",
+            "name": "Jake",
+            "attributes": {
+              "role": "partner"
+            },
+            "priority": "high",
+            "flexibility": "low",
+            "id": "7uognq",
+            "created_at": "2026-12-03"
+          },
+          {
+            "type": "person",
+            "summary": "Josh is a flexible friend and team member, meetings can move",
+            "source_text": "Josh is a team member who is my friend, anything with him can be rescheduled",
+            "name": "Josh",
+            "attributes": {
+              "role": "team member",
+              "relationship": "friend"
+            },
+            "priority": "low",
+            "flexibility": "high",
+            "id": "eqnwiw",
+            "created_at": "2026-12-03"
+          },
+          {
+            "type": "buffer_rule",
+            "summary": "Flights get a 1-hour buffer warning on both sides",
+            "source_text": "When you see a flight, add an hour buffer warning period",
+            "trigger": {
+              "event_type": "flight"
+            },
+            "buffer_before_min": 60,
+            "buffer_after_min": 60,
+            "severity": "warning",
+            "id": "sq1wmb",
+            "created_at": "2026-12-03"
+          }
+        ]
+      },
+      "is_error": false
+    },
+    {
+      "tool": "find_meeting_slots",
+      "args": {
+        "attendees": [
+          "Jake"
+        ],
+        "duration_min": 45,
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      "result": {
+        "count": 9,
+        "candidates": [
+          {
+            "candidate_id": "c1",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "12:00",
+            "end": "12:45",
+            "when": "Mon 12:00 PM to 12:45 PM",
+            "free_minutes_before": 90,
+            "free_minutes_after": 75,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c2",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "16:00",
+            "end": "16:45",
+            "when": "Mon 4:00 PM to 4:45 PM",
+            "free_minutes_before": 60,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c3",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "11:30",
+            "end": "12:15",
+            "when": "Tue 11:30 AM to 12:15 PM",
+            "free_minutes_before": 120,
+            "free_minutes_after": 105,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c4",
+            "day": 3,
+            "day_name": "Thu",
+            "start": "16:00",
+            "end": "16:45",
+            "when": "Thu 4:00 PM to 4:45 PM",
+            "free_minutes_before": 120,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c5",
+            "day": 4,
+            "day_name": "Fri",
+            "start": "15:00",
+            "end": "15:45",
+            "when": "Fri 3:00 PM to 3:45 PM",
+            "free_minutes_before": 210,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c6",
+            "day": 4,
+            "day_name": "Fri",
+            "start": "16:00",
+            "end": "16:45",
+            "when": "Fri 4:00 PM to 4:45 PM",
+            "free_minutes_before": 270,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c7",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "12:30",
+            "end": "13:15",
+            "when": "Tue 12:30 PM to 1:15 PM",
+            "free_minutes_before": 180,
+            "free_minutes_after": 45,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c8",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "16:00",
+            "end": "16:45",
+            "when": "Tue 4:00 PM to 4:45 PM",
+            "free_minutes_before": 30,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c13",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "14:00",
+            "end": "14:45",
+            "when": "Mon 2:00 PM to 2:45 PM",
+            "free_minutes_before": 210,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": [
+              {
+                "event_id": "e3",
+                "title": "1:1 with Josh",
+                "with": [
+                  "Josh"
+                ],
+                "currently": {
+                  "day": 0,
+                  "day_name": "Mon",
+                  "start": "14:00",
+                  "end": "15:00",
+                  "when": "Mon 2:00 PM to 3:00 PM"
+                },
+                "moves_to": {
+                  "day": 0,
+                  "day_name": "Mon",
+                  "start": "10:30",
+                  "end": "11:30",
+                  "when": "Mon 10:30 AM to 11:30 AM"
+                },
+                "why_movable": "Josh is flexible, can reschedule"
+              }
+            ]
+          }
+        ],
+        "next_step": "Choose with the taught facts, explain your choice, then call propose_meeting. That does not change the calendar."
+      },
+      "is_error": false
+    },
+    {
+      "who": "muse",
+      "text": "Here are three options, best first:\n1. **Mon 12:00 PM to 12:45 PM**: Monday noon, clear on both sides. Jake is a partner, so I'm giving him a clean slot. You're free for 90 minutes before it and 75 after, and it's past your 10am cutoff.\n2. **Tue 11:30 AM to 12:15 PM**: Tuesday late morning, room to breathe. Two free hours before and almost two after, and nothing back-to-back. Good backup if Monday doesn't work for Jake.\n3. **Mon 2:00 PM to 2:45 PM**: Monday 2pm, by moving Josh. Only works by moving your 1:1 with Josh. You said Josh's meetings can be rescheduled and Jake is a partner, so it's a cheap move. Josh's 1:1 slides to Monday 10:30."
+    },
+    {
+      "who": "user",
+      "text": "Go with the third one"
+    },
+    {
+      "tool": "check_proposed_time",
+      "args": {
+        "day": 0,
+        "start_time": "14:00",
+        "duration_min": 45,
+        "attendees": [
+          "Jake"
+        ]
+      },
+      "result": {
+        "time": {
+          "day": 0,
+          "day_name": "Mon",
+          "start": "14:00",
+          "end": "14:45",
+          "when": "Mon 2:00 PM to 2:45 PM"
+        },
+        "verdict": "needs_bump",
+        "issues": [
+          {
+            "severity": "blocking",
+            "kind": "overlap",
+            "detail": "Overlaps 1:1 with Josh (Mon 2:00 PM to 3:00 PM)",
+            "rating": {
+              "priority": "low",
+              "flexibility": "high",
+              "type": "one_on_one",
+              "reason": "Josh is flexible, can reschedule"
+            }
+          }
+        ],
+        "bump_option": {
+          "event_id": "e3",
+          "title": "1:1 with Josh",
+          "moves_to": {
+            "day": 0,
+            "day_name": "Mon",
+            "start": "10:30",
+            "end": "11:30",
+            "when": "Mon 10:30 AM to 11:30 AM"
+          }
+        }
+      },
+      "is_error": false
+    },
+    {
+      "who": "muse",
+      "text": "The check says \"needs_bump\": the only clash is a meeting I'm allowed to move. I'll propose it with the move included."
+    },
+    {
+      "tool": "propose_meeting",
+      "args": {
+        "title": "Meeting with Jake",
+        "attendees": [
+          "Jake"
+        ],
+        "day": 0,
+        "start_time": "14:00",
+        "duration_min": 45,
+        "move_event_id": "e3",
+        "rationale": "Only works by moving your 1:1 with Josh. You said Josh's meetings can be rescheduled and Jake is a partner, so it's a cheap move. Josh's 1:1 slides to Monday 10:30."
+      },
+      "result": {
+        "proposal_id": "wmcz1qczgf6r",
+        "status": "pending_approval",
+        "calendar_changed": false,
+        "will_add": {
+          "title": "Meeting with Jake",
+          "with": [
+            "Jake"
+          ],
+          "day": 0,
+          "day_name": "Mon",
+          "start": "14:00",
+          "end": "14:45",
+          "when": "Mon 2:00 PM to 2:45 PM"
+        },
+        "will_move": {
+          "title": "1:1 with Josh",
+          "with": [
+            "Josh"
+          ],
+          "from": {
+            "day": 0,
+            "day_name": "Mon",
+            "start": "14:00",
+            "end": "15:00",
+            "when": "Mon 2:00 PM to 3:00 PM"
+          },
+          "to": {
+            "day": 0,
+            "day_name": "Mon",
+            "start": "10:30",
+            "end": "11:30",
+            "when": "Mon 10:30 AM to 11:30 AM"
+          }
+        },
+        "warnings": [],
+        "approval_url": "http://127.0.0.1:34247/approvals/wmcz1qczgf6r",
+        "expires_in_minutes": 30,
+        "say_to_user": "I've put this together but nothing is booked yet. Open the approval link to review and approve it. I'll check back once you have."
+      },
+      "is_error": false
+    },
+    {
+      "who": "muse",
+      "text": "I've put this together but nothing is booked yet. Open the approval link to review and approve it. I'll check back once you have.\n\nApproval link: http://127.0.0.1:34247/approvals/wmcz1qczgf6r"
+    },
+    {
+      "who": "note",
+      "text": "The agent has no tool that can approve. The user opens the link in a browser and decides."
+    },
+    {
+      "who": "user",
+      "text": "(opens the link and clicks Approve)"
+    },
+    {
+      "http": "POST /approvals/wmcz1qczgf6r/approve",
+      "status": 200,
+      "result": {
+        "status": "approved"
+      }
+    },
+    {
+      "tool": "get_proposal_status",
+      "args": {
+        "proposal_id": "wmcz1qczgf6r"
+      },
+      "result": {
+        "proposal_id": "wmcz1qczgf6r",
+        "status": "approved",
+        "decided_at": "2026-12-03T23:16:01.696Z",
+        "calendar_changed": true
+      },
+      "is_error": false
+    },
+    {
+      "who": "muse",
+      "text": "Approved. 1:1 with Josh moved to Mon 10:30 AM to 11:30 AM, and your meeting with Jake is on Mon 2:00 PM to 2:45 PM. (Only said once get_proposal_status returned \"approved\".)"
+    },
+    {
+      "tool": "get_week",
+      "args": {},
+      "result": {
+        "week_of": "2026-11-02",
+        "note": "Times are 24-hour local time. Events from every connected calendar are merged. Teammates' calendars are not shown here; use get_teammate_availability. Use get_event_details for notes and context on one event.",
+        "calendars": [
+          {
+            "id": "work",
+            "name": "Work",
+            "provider": "google",
+            "account": "you@company.com",
+            "events": 15
+          }
+        ],
+        "events": [
+          {
+            "id": "e1",
+            "title": "Team standup",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Mon 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [
+                "Proposal working session"
+              ],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e2",
+            "title": "Proposal working session",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "09:30",
+            "end": "10:30",
+            "when": "Mon 9:30 AM to 10:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "medium",
+              "type": "internal_meeting",
+              "reason": "Working session on the proposal"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [
+                "Team standup",
+                "1:1 with Josh"
+              ],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e3",
+            "title": "1:1 with Josh",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "10:30",
+            "end": "11:30",
+            "when": "Mon 10:30 AM to 11:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh"
+            ],
+            "rating": {
+              "priority": "low",
+              "flexibility": "high",
+              "type": "one_on_one",
+              "reason": "Josh is flexible, can reschedule"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [
+                "Proposal working session"
+              ],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e4",
+            "title": "Team standup",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Tue 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e5",
+            "title": "Coffee catch-up with Josh",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "14:00",
+            "end": "15:00",
+            "when": "Tue 2:00 PM to 3:00 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh"
+            ],
+            "rating": {
+              "priority": "low",
+              "flexibility": "high",
+              "type": "social",
+              "reason": "Josh is flexible, can reschedule"
+            },
+            "flags": {
+              "overlaps_with": [
+                "Partner review"
+              ],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e6",
+            "title": "Partner review",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "14:30",
+            "end": "15:30",
+            "when": "Tue 2:30 PM to 3:30 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Jake",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "high",
+              "flexibility": "low",
+              "type": "internal_meeting",
+              "reason": "Jake is a partner"
+            },
+            "flags": {
+              "overlaps_with": [
+                "Coffee catch-up with Josh"
+              ],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e7",
+            "title": "Team standup",
+            "day": 2,
+            "day_name": "Wed",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Wed 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e8",
+            "title": "Client call: Northwind",
+            "day": 2,
+            "day_name": "Wed",
+            "start": "11:00",
+            "end": "12:00",
+            "when": "Wed 11:00 AM to 12:00 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "high",
+              "flexibility": "low",
+              "type": "client_meeting",
+              "reason": "External client call"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e9",
+            "title": "UA 482 to SFO",
+            "day": 2,
+            "day_name": "Wed",
+            "start": "15:00",
+            "end": "17:00",
+            "when": "Wed 3:00 PM to 5:00 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You"
+            ],
+            "rating": {
+              "priority": "high",
+              "flexibility": "low",
+              "type": "flight",
+              "reason": "Fixed flight, cannot move"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e10",
+            "title": "Team standup",
+            "day": 3,
+            "day_name": "Thu",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Thu 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e11",
+            "title": "Proposal draft block",
+            "day": 3,
+            "day_name": "Thu",
+            "start": "10:00",
+            "end": "11:00",
+            "when": "Thu 10:00 AM to 11:00 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "medium",
+              "type": "focus_block",
+              "reason": "Focus time for the proposal"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e12",
+            "title": "Design sync",
+            "day": 3,
+            "day_name": "Thu",
+            "start": "13:00",
+            "end": "14:00",
+            "when": "Thu 1:00 PM to 2:00 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Priya",
+              "Josh"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "medium",
+              "type": "internal_meeting",
+              "reason": "Cross-team design sync"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e13",
+            "title": "Team standup",
+            "day": 4,
+            "day_name": "Fri",
+            "start": "09:00",
+            "end": "09:30",
+            "when": "Fri 9:00 AM to 9:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Josh",
+              "Priya"
+            ],
+            "rating": {
+              "priority": "medium",
+              "flexibility": "low",
+              "type": "standup",
+              "reason": "Recurring team standup"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "e14",
+            "title": "Weekly check-in",
+            "day": 4,
+            "day_name": "Fri",
+            "start": "11:00",
+            "end": "11:30",
+            "when": "Fri 11:00 AM to 11:30 AM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Jake"
+            ],
+            "rating": {
+              "priority": "high",
+              "flexibility": "low",
+              "type": "one_on_one",
+              "reason": "Jake is a partner"
+            },
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          },
+          {
+            "id": "n2dp0j",
+            "title": "Meeting with Jake",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "14:00",
+            "end": "14:45",
+            "when": "Mon 2:00 PM to 2:45 PM",
+            "calendar": "work",
+            "has_notes": false,
+            "attendees": [
+              "You",
+              "Jake"
+            ],
+            "rating": null,
+            "flags": {
+              "overlaps_with": [],
+              "back_to_back_with": [],
+              "inside_buffer_of": null
+            }
+          }
+        ],
+        "unrated_event_ids": [
+          "n2dp0j"
+        ],
+        "issues": [
+          {
+            "kind": "b2b",
+            "text": "Team standup and Proposal working session are back-to-back on Mon"
+          },
+          {
+            "kind": "b2b",
+            "text": "Proposal working session and 1:1 with Josh are back-to-back on Mon"
+          },
+          {
+            "kind": "conflict",
+            "text": "Coffee catch-up with Josh overlaps Partner review on Tue"
+          }
+        ]
+      },
+      "is_error": false
+    },
+    {
+      "tool": "rate_events",
+      "args": {
+        "ratings": [
+          {
+            "event_id": "n2dp0j",
+            "priority": "high",
+            "flexibility": "low",
+            "type": "one_on_one",
+            "reason": "Jake is a partner"
+          }
+        ]
+      },
+      "result": {
+        "saved": 1,
+        "unknown_event_ids": [],
+        "unrated_event_ids": []
+      },
+      "is_error": false
+    },
+    {
+      "who": "muse",
+      "text": "I also rated the new meeting (high priority, not movable) so it's treated correctly from now on."
+    },
+    {
+      "section": "Scenario 2: an invite arrives inside the flight buffer"
+    },
+    {
+      "who": "user",
+      "text": "Priya invited me to a Roadmap sync on Wednesday 2:00 to 3:00pm. Should I accept?"
+    },
+    {
+      "tool": "check_proposed_time",
+      "args": {
+        "day": 2,
+        "start_time": "14:00",
+        "duration_min": 60,
+        "attendees": [
+          "Priya"
+        ]
+      },
+      "result": {
+        "time": {
+          "day": 2,
+          "day_name": "Wed",
+          "start": "14:00",
+          "end": "15:00",
+          "when": "Wed 2:00 PM to 3:00 PM"
+        },
+        "verdict": "clear_with_warnings",
+        "issues": [
+          {
+            "severity": "warning",
+            "kind": "back_to_back",
+            "detail": "Back-to-back with UA 482 to SFO"
+          },
+          {
+            "severity": "warning",
+            "kind": "buffer_zone",
+            "detail": "Inside the buffer around UA 482 to SFO"
+          }
+        ],
+        "bump_option": null
+      },
+      "is_error": false
+    },
+    {
+      "who": "muse",
+      "text": "This lands inside the hour before your SFO flight and ends right when it starts, which breaks your flight buffer rule. Nothing you've taught me makes it urgent, so ask Priya for another time."
+    },
+    {
+      "who": "user",
+      "text": "Find another time"
+    },
+    {
+      "tool": "find_meeting_slots",
+      "args": {
+        "attendees": [
+          "Priya"
+        ],
+        "duration_min": 60
+      },
+      "result": {
+        "count": 8,
+        "candidates": [
+          {
+            "candidate_id": "c1",
+            "day": 0,
+            "day_name": "Mon",
+            "start": "16:00",
+            "end": "17:00",
+            "when": "Mon 4:00 PM to 5:00 PM",
+            "free_minutes_before": 75,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c2",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "10:30",
+            "end": "11:30",
+            "when": "Tue 10:30 AM to 11:30 AM",
+            "free_minutes_before": 60,
+            "free_minutes_after": 150,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c3",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "11:30",
+            "end": "12:30",
+            "when": "Tue 11:30 AM to 12:30 PM",
+            "free_minutes_before": 120,
+            "free_minutes_after": 90,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c4",
+            "day": 3,
+            "day_name": "Thu",
+            "start": "15:00",
+            "end": "16:00",
+            "when": "Thu 3:00 PM to 4:00 PM",
+            "free_minutes_before": 60,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c5",
+            "day": 3,
+            "day_name": "Thu",
+            "start": "16:00",
+            "end": "17:00",
+            "when": "Thu 4:00 PM to 5:00 PM",
+            "free_minutes_before": 120,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c6",
+            "day": 4,
+            "day_name": "Fri",
+            "start": "12:30",
+            "end": "13:30",
+            "when": "Fri 12:30 PM to 1:30 PM",
+            "free_minutes_before": 60,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c7",
+            "day": 4,
+            "day_name": "Fri",
+            "start": "16:00",
+            "end": "17:00",
+            "when": "Fri 4:00 PM to 5:00 PM",
+            "free_minutes_before": 270,
+            "free_minutes_after": null,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          },
+          {
+            "candidate_id": "c8",
+            "day": 1,
+            "day_name": "Tue",
+            "start": "12:30",
+            "end": "13:30",
+            "when": "Tue 12:30 PM to 1:30 PM",
+            "free_minutes_before": 180,
+            "free_minutes_after": 30,
+            "back_to_back": false,
+            "inside_buffer_of": null,
+            "moves": []
+          }
+        ],
+        "next_step": "Choose with the taught facts, explain your choice, then call propose_meeting. That does not change the calendar."
+      },
+      "is_error": false
+    },
+    {
+      "who": "muse",
+      "text": "Three verified options:\n1. **Tue 11:30 AM to 12:30 PM**: Tuesday 11:30, plenty of room. Priya is free, and you have two hours before and 90 minutes after. Nowhere near your Wednesday flight.\n2. **Thu 4:00 PM to 5:00 PM**: Thursday 4pm, end of day. A full hour for both of you, with two free hours before it.\n3. **Mon 4:00 PM to 5:00 PM**: Monday 4pm. Works, but you'd have only an hour since your 1:1 ends, so it's the tightest of the three."
+    },
+    {
+      "who": "note",
+      "text": "Session used 14 tool calls. Calendar changes made by the agent: 0. Calendar changes made through the user's one approval: 2 (one meeting added, one moved)."
+    }
+  ]
+}
