@@ -1,0 +1,15 @@
+# Render Blueprint: deploys the demo as a free web service from this repo.
+# Render dashboard: New > Blueprint > pick this repo > Deploy Blueprint.
+services:
+  - type: web
+    name: calendar-agent
+    runtime: node
+    plan: free
+    # Node version comes from "engines" in package.json (>=18).
+    # --include=dev because the build needs Vite, a dev dependency
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run host
+    healthCheckPath: /health
+    envVars:
+      - key: CONNECTOR_API_KEY
+        generateValue: true

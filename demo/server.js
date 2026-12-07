@@ -4,7 +4,7 @@
 //   muse/        the simulated personal agent                          (knows the tool only through HTTP)
 // The only code that knows about all three is this file. Muse and the dashboard never import each other.
 import { fileURLToPath } from "node:url";
-import { createServer as createVite } from "vite";
+import express from "express";
 import { startServer } from "../connector/server.js";
 import { registerDashboardApi } from "../dashboard/server/api.js";
 import { createToolAI } from "../dashboard/server/ai.js";
@@ -14,7 +14,10 @@ import { rateAll } from "../dashboard/server/ratings.js";
 import { createMuse } from "../muse/server/agent.js";
 import { registerMuseRoutes } from "../muse/server/routes.js";
 
-export async function startDemo({ port = 8788, host = "127.0.0.1", apiKey = "demo-key-change-me", ui = true, env = process.env } = {}) {
+// ui: false         no pages (tests)
+//     true | "dev"  pages served by Vite running inside this process (what `npm run demo` uses)
+//     "static"      pages served from the built `dist/` folder (what `npm run host` uses; no dev tooling at runtime)
+export async function startDemo({ port = 8788, host = "127.0.0.1", apiKey = "demo-key-change-me", ui = true, staticDir, publicBaseUrl, allowedHosts, env = process.env } = {}) {
   let vite = null;
   let muse = null;
   const ollama = createOllama({ env });
@@ -25,12 +28,15 @@ export async function startDemo({ port = 8788, host = "127.0.0.1", apiKey = "dem
     port,
     host,
     apiKey,
+    publicBaseUrl,
+    allowedHosts,
     profile: "demo",
     dashboardPath: "/dashboard.html",
     acceptToken: auth.acceptToken,
-    extend: async ({ app, store, getBaseUrl }) => {
+    extend: async ({ app, store, getLocalUrl }) => {
       rateAll(store); // the tool rates the week itself, with no rules yet
-      muse = createMuse({ getBaseUrl });
+      // Muse reaches the tool over loopback even when the public address is something else (a hosted deploy)
+      muse = createMuse({ getBaseUrl: getLocalUrl });
       auth.register(app);
       registerDashboardApi(app, store, {
         ai,
@@ -42,9 +48,15 @@ export async function startDemo({ port = 8788, host = "127.0.0.1", apiKey = "dem
         },
       });
       registerMuseRoutes(app, muse);
-      if (ui) {
+      if (ui === "static") {
+        if (!staticDir) throw new Error('ui: "static" needs staticDir (the folder `npm run build` creates)');
+        app.get("/", (_req, res) => res.redirect("/muse.html"));
+        app.use(express.static(staticDir, { index: false }));
+      } else if (ui) {
         app.get("/", (_req, res) => res.redirect("/muse.html"));
         // Vite runs inside this same server in middleware mode: nothing else to start, no proxy to configure.
+        // Imported here, not at the top, so a hosted deploy never needs the dev tooling at runtime.
+        const { createServer: createVite } = await import("vite");
         vite = await createVite({ root: fileURLToPath(new URL("../", import.meta.url)), server: { middlewareMode: true, hmr: false, ws: false }, appType: "spa", logLevel: "warn" });
         app.use(vite.middlewares);
       }

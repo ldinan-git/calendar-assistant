@@ -15,7 +15,8 @@
     "capture:handshake": "node connector/capture-handshake.mjs",
     "check:all": "npm run check:flow && npm run check:connector && npm run check:demo && npm run build",
     "demo": "node demo/run.mjs",
-    "check:demo": "node demo/check-demo.mjs --ui"
+    "check:demo": "node demo/check-demo.mjs --ui",
+    "host": "node demo/host.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
@@ -28,5 +29,8 @@
   "devDependencies": {
     "@vitejs/plugin-react": "^4.3.1",
     "vite": "^5.4.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

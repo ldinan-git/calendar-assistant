@@ -78,7 +78,9 @@ export async function startServer({
   extend, // optional async ({ app, store, getBaseUrl }) hook: add routes (e.g. the demo's REST API and UI) before listening
 } = {}) {
   const store = createStore({ profile });
-  const app = createMcpExpressApp({ host, allowedHosts });
+  // If a host allow-list is given, loopback must stay allowed: in-process callers (like the demo Muse) reach this server at 127.0.0.1
+  const allowed = allowedHosts ? [...new Set([...allowedHosts, "127.0.0.1", "localhost"])] : undefined;
+  const app = createMcpExpressApp({ host, allowedHosts: allowed });
   app.use(express.urlencoded({ extended: false }));
 
   const requireKey = (req, res, next) => {
@@ -145,7 +147,7 @@ ${p.status === "pending_approval" ? `<form method="post" action="/approvals/${es
   app.post("/approvals/:id/reject", decide("reject"));
 
   let actualPort = port;
-  if (extend) await extend({ app, store, getBaseUrl: baseUrl });
+  if (extend) await extend({ app, store, getBaseUrl: baseUrl, getLocalUrl: () => `http://127.0.0.1:${actualPort}` });
   const http = await new Promise((resolve, reject) => {
     // Express 5 hands listen errors to this callback instead of throwing, so check it
     const s = app.listen(port, host, (err) => (err ? reject(err) : resolve(s)));
